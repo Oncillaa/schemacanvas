@@ -1,5 +1,7 @@
 ![SchemaCanvas: редактор структуры SQLite](docs/banner.svg)
 
+**[Открыть приложение онлайн →](https://oncillaa.github.io/apps/schemacanvas/)** · [Скачать](https://github.com/Oncillaa/schemacanvas/releases)
+
 # SchemaCanvas
 
 **[English guide →](README.md)**
