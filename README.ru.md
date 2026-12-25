@@ -1,4 +1,4 @@
-![SchemaCanvas: редактор структуры SQLite](docs/banner.svg)
+![SchemaCanvas — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
 
 **[Открыть приложение онлайн →](https://oncillaa.github.io/apps/schemacanvas/)** · [Скачать](https://github.com/Oncillaa/schemacanvas/releases) · [Все 15 без установки](https://github.com/Oncillaa/oncilla-offline-studio/releases/tag/v1.1.0)
 
