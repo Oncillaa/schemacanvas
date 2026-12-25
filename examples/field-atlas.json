@@ -1,0 +1,168 @@
+{
+  "format": "schemacanvas",
+  "version": 1,
+  "name": "Field Atlas",
+  "tables": [
+    {
+      "id": "stations",
+      "name": "stations",
+      "x": 32,
+      "y": 52,
+      "columns": [
+        {
+          "id": "id",
+          "name": "id",
+          "type": "INTEGER",
+          "pk": true,
+          "required": true,
+          "ref": null
+        },
+        {
+          "id": "name",
+          "name": "name",
+          "type": "TEXT",
+          "pk": false,
+          "required": true,
+          "ref": null
+        },
+        {
+          "id": "region",
+          "name": "region",
+          "type": "TEXT",
+          "pk": false,
+          "required": true,
+          "ref": null
+        },
+        {
+          "id": "elevation",
+          "name": "elevation",
+          "type": "REAL",
+          "pk": false,
+          "required": false,
+          "ref": null
+        }
+      ]
+    },
+    {
+      "id": "visits",
+      "name": "visits",
+      "x": 340,
+      "y": 130,
+      "columns": [
+        {
+          "id": "id",
+          "name": "id",
+          "type": "INTEGER",
+          "pk": true,
+          "required": true,
+          "ref": null
+        },
+        {
+          "id": "station_id",
+          "name": "station_id",
+          "type": "INTEGER",
+          "pk": false,
+          "required": true,
+          "ref": {
+            "table": "stations",
+            "column": "id"
+          }
+        },
+        {
+          "id": "visited_at",
+          "name": "visited_at",
+          "type": "TEXT",
+          "pk": false,
+          "required": true,
+          "ref": null
+        },
+        {
+          "id": "observer",
+          "name": "observer",
+          "type": "TEXT",
+          "pk": false,
+          "required": true,
+          "ref": null
+        }
+      ]
+    },
+    {
+      "id": "readings",
+      "name": "readings",
+      "x": 655,
+      "y": 228,
+      "columns": [
+        {
+          "id": "id",
+          "name": "id",
+          "type": "INTEGER",
+          "pk": true,
+          "required": true,
+          "ref": null
+        },
+        {
+          "id": "visit_id",
+          "name": "visit_id",
+          "type": "INTEGER",
+          "pk": false,
+          "required": true,
+          "ref": {
+            "table": "visits",
+            "column": "id"
+          }
+        },
+        {
+          "id": "probe_id",
+          "name": "probe_id",
+          "type": "INTEGER",
+          "pk": false,
+          "required": true,
+          "ref": {
+            "table": "probes",
+            "column": "id"
+          }
+        },
+        {
+          "id": "value",
+          "name": "value",
+          "type": "REAL",
+          "pk": false,
+          "required": true,
+          "ref": null
+        }
+      ]
+    },
+    {
+      "id": "probes",
+      "name": "probes",
+      "x": 340,
+      "y": 345,
+      "columns": [
+        {
+          "id": "id",
+          "name": "id",
+          "type": "INTEGER",
+          "pk": true,
+          "required": true,
+          "ref": null
+        },
+        {
+          "id": "model",
+          "name": "model",
+          "type": "TEXT",
+          "pk": false,
+          "required": true,
+          "ref": null
+        },
+        {
+          "id": "unit",
+          "name": "unit",
+          "type": "TEXT",
+          "pk": false,
+          "required": true,
+          "ref": null
+        }
+      ]
+    }
+  ]
+}

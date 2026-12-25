@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="282" viewBox="0 0 1200 282" role="img" aria-labelledby="title description">
+<title id="title">SchemaCanvas</title><desc id="description">A local-first diagram workbench for SQLite, illustrated with a miniature relational schema.</desc>
+<defs><pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#344454"/></pattern></defs>
+<rect width="1200" height="282" fill="#10171e"/><rect x="639" width="561" height="282" fill="url(#grid)"/><path d="M37 34h36" stroke="#99c3ff" stroke-width="3"/>
+<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" letter-spacing="2"><text x="84" y="39" fill="#acd1ff">ONCILLA / DATABASE TOOLS</text><text x="38" y="243" fill="#a3b2c2">SQLITE · LOCAL FIRST · EN / RU</text><text x="1045" y="259" fill="#8a9db0">SC / 01</text></g>
+<text x="34" y="133" font-family="system-ui,Segoe UI,sans-serif" font-weight="650" font-size="78" letter-spacing="-5" fill="#edf3fb">Schema<tspan fill="#a9c5e7">Canvas</tspan></text>
+<text x="39" y="177" fill="#b9c9d8" font-size="24" font-family="system-ui,Segoe UI,sans-serif">Draw your tables. Keep the SQL.</text>
+<g fill="none" stroke="#92bbef" stroke-width="2.5"><path d="M754 81 C813 81 803 141 847 141"/><path d="M958 150 C995 150 982 197 1025 197"/><path d="M941 229 C981 229 974 204 1025 204"/></g>
+<g stroke="#607488" fill="#1e2936" stroke-width="1.5"><rect x="648" y="48" width="108" height="64" rx="3"/><rect x="845" y="108" width="114" height="68" rx="3" stroke="#a5cbfb" fill="#22364c"/><rect x="830" y="206" width="111" height="45" rx="3"/><rect x="1023" y="172" width="122" height="59" rx="3"/></g>
+<g font-family="monospace" font-size="14" font-weight="bold" fill="#dbe9f8"><text x="660" y="72">stations</text><text x="857" y="132">visits</text><text x="842" y="226">probes</text><text x="1035" y="194">readings</text></g>
+<g fill="none" stroke="#667b91" stroke-width="2"><path d="M661 88h50m-50 10h34m148 47h65m-65 12h43m-57 78h51m143-26h55m-55 10h39"/></g>
+<g fill="#a3caff"><circle cx="756" cy="81" r="3"/><circle cx="845" cy="141" r="3"/><circle cx="959" cy="150" r="3"/><circle cx="1023" cy="197" r="3"/><circle cx="941" cy="229" r="3"/><circle cx="1023" cy="204" r="3"/></g>
+<rect x=".75" y=".75" width="1198.5" height="280.5" stroke="#405061" fill="none" stroke-width="1.5"/></svg>
