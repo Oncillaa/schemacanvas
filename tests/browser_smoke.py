@@ -99,6 +99,28 @@ def mobile(browser,url,capture):
     passed("390×844 Russian touch: choose table, jump to inspector, edit, view SQL, fit")
     p.set_viewport_size({"width":320,"height":690});assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors,errors;passed("320px viewport, internally scrollable diagram, no viewport overflow");ctx.close()
+
+def verify_empty_directory(browser, tmp, filename):
+    # The source tree must not be able to mask a forgotten relative icon or other asset.
+    import shutil
+    solo=tmp/'standalone-only';solo.mkdir()
+    dest=solo/filename;shutil.copyfile(tmp/filename,dest)
+    assert list(solo.iterdir())==[dest]
+    for locale in ['en-US','ru-RU']:
+        c=browser.new_context(offline=True,locale=locale,is_mobile=True,has_touch=True,viewport={'width':320,'height':750})
+        p=c.new_page();failures=[];badconsole=[];requests=[];errors=[]
+        p.on('requestfailed',lambda r:failures.append((r.url,r.failure)))
+        p.on('request',lambda r:requests.append(r.url))
+        p.on('console',lambda m:badconsole.append(m.text) if m.type=='error' else None)
+        p.on('pageerror',lambda e:errors.append(str(e)))
+        p.goto(dest.as_uri());expect(p.locator('header img').first).to_be_visible()
+        assert p.locator('header img').first.evaluate("i=>i.complete && i.naturalWidth>0 && i.currentSrc.startsWith('data:image/svg+xml;base64,')")
+        assert p.locator('link[rel=icon]').evaluate("e=>e.href.startsWith('data:image/svg+xml;base64,')")
+        assert p.evaluate("document.documentElement.scrollWidth")<=320
+        assert not failures and not errors and not badconsole,(failures,errors,badconsole)
+        assert not [r for r in requests if r.startswith(('http:','https:')) or (r.startswith('file:') and r!=dest.as_uri())],requests
+        c.close()
+
 def portable(browser,tmp):
     dest=tmp/"SchemaCanvas.html"
     subprocess.run(["node","tools/build-portable.mjs",str(dest)],cwd=ROOT,check=True)
@@ -114,6 +136,8 @@ def portable(browser,tmp):
     assert not errors,errors;assert not [u for u in requests if u.startswith(("https:","http:"))],requests
     passed("standalone HTML file opens without a server, creates a table and exports JSON without HTTP")
     ctx.close()
+    verify_empty_directory(browser,tmp,"SchemaCanvas.html")
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--screenshots",action="store_true")
     parser.add_argument("--chromium",default=os.environ.get("CHROMIUM_BIN"),help="Optional Chromium executable.")

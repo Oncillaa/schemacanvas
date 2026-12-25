@@ -1,6 +1,6 @@
 ![SchemaCanvas: Draw your tables. Keep the SQL.](docs/banner.svg)
 
-**[Open the app online →](https://oncillaa.github.io/apps/schemacanvas/)** · [Downloads](https://github.com/Oncillaa/schemacanvas/releases)
+**[Open the app online →](https://oncillaa.github.io/apps/schemacanvas/)** · [Downloads](https://github.com/Oncillaa/schemacanvas/releases) · [All 15 portable tools](https://github.com/Oncillaa/oncilla-offline-studio/releases/tag/v1.1.0)
 
 # SchemaCanvas
 

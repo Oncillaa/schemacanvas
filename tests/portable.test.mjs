@@ -16,4 +16,9 @@ test('portable entry is self-contained and deterministic with a matching inline 
  const inline=a.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];assert.ok(inline);assert.doesNotMatch(inline,/^import\s/m);
  const digest=createHash('sha256').update(inline).digest('base64');assert.ok(a.includes("script-src 'sha256-"+digest+"'"));
  assert.doesNotMatch(a,/<script[^>]+src=/i);assert.doesNotMatch(a,/<link[^>]+rel="stylesheet"/i);assert.match(a,/worker-src 'none'/);assert.match(a,/MIT License/);assert.match(a,/Copyright \(c\) 2026 Oncilla/);
+  const shell = a.split('<script type="module">')[0];
+  assert.match(shell, /<img[^>]+src="data:image\/svg\+xml;base64,/i);
+  assert.match(shell, /<link[^>]+rel="icon"[^>]+href="data:image\/svg\+xml;base64,/i);
+  assert.doesNotMatch(shell, /(?:src|href)=["']\.\//i);
+
 });

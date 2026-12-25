@@ -19,6 +19,7 @@ const icon = 'data:image/svg+xml;base64,'+Buffer.from(await read('docs/mark.svg'
 const css = await read('src/style.css');
 const license = await read('LICENSE');
 const html = (await read('index.html'))
+  .replaceAll("./docs/mark.svg", icon)
   .replace(/<!doctype html>/i,()=> '<!doctype html>\n<!--\n'+license+'\n-->')
   .replace(/<link\b(?=[^>]+rel=['"]icon['"])[^>]*>/i, () => '<link rel="icon" href="'+icon+'">')
   .replace(/<link\b(?=[^>]+rel=['"]stylesheet['"])[^>]*>/i, () => '<style>\n'+css+'\n</style>')
