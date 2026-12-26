@@ -3,7 +3,7 @@ import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 const root=new URL('./',import.meta.url);
 const assets=new Map([
- ['index.html','text/html'],['sw.js','application/javascript'],['src/app.mjs','application/javascript'],['src/strings.mjs','application/javascript'],['src/model.mjs','application/javascript'],['src/demo.mjs','application/javascript'],['src/style.css','text/css'],['docs/mark.svg','image/svg+xml'],['examples/field-atlas.json','application/json']
+ ['index.html','text/html'],['sw.js','application/javascript'],['src/app.mjs','application/javascript'],['src/strings.mjs','application/javascript'],['src/model.mjs','application/javascript'],['src/demo.mjs','application/javascript'],['src/style.css','text/css'],['assets/rainline-hero.jpg','image/jpeg'],['assets/rainline-loop.webp','image/webp'],['docs/mark.svg','image/svg+xml'],['examples/field-atlas.json','application/json']
 ]);
 const raw=process.env.PORT??'4173';if(!/^\d+$/.test(raw)||Number(raw)>65535)throw new Error('PORT must be 0–65535.');
 const base=process.env.BASE_PATH??'/';
